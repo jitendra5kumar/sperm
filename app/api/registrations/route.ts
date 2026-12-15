@@ -1,6 +1,3 @@
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import crypto from 'node:crypto';
 import { APP_CONFIG, calculatePriceBreakdown } from '../../../src/config/appConfig';
 import {
   RegistrationModel,
@@ -28,34 +25,37 @@ function calculateAge(dob: string) {
 }
 
 export async function POST(request: Request) {
-  let screenshotPath: string | null = null;
-
   try {
     await connectMongo();
-    const form = await request.formData();
-    const screenshot = form.get('paymentScreenshot');
-    const payloadText = String(form.get('payload') || '{}');
-    const payload = JSON.parse(payloadText);
 
-    if (!(screenshot instanceof File)) {
-      return Response.json({ error: 'Payment Screenshot is required.' }, { status: 400 });
-    }
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(screenshot.type)) {
-      return Response.json({ error: 'Payment screenshot must be a JPG, PNG, or WEBP image.' }, { status: 400 });
-    }
-    if (screenshot.size > 5 * 1024 * 1024) {
-      return Response.json({ error: 'Payment screenshot must be 5 MB or smaller.' }, { status: 400 });
+    const contentType = request.headers.get('content-type') || '';
+    let payload: Record<string, unknown>;
+
+    if (contentType.includes('multipart/form-data')) {
+      const form = await request.formData();
+      payload = JSON.parse(String(form.get('payload') || '{}'));
+    } else {
+      payload = (await request.json()) as Record<string, unknown>;
     }
 
-    const phone = normalizePhone(payload.phone);
+    const phone = normalizePhone(String(payload.phone || ''));
     if (!/^[6-9]\d{9}$/.test(phone)) {
-      return Response.json({ error: 'Please enter a valid 10-digit Indian mobile number.' }, { status: 400 });
+      return Response.json(
+        { error: 'Please enter a valid 10-digit Indian mobile number.' },
+        { status: 400 }
+      );
     }
 
-    const age = calculateAge(payload.dateOfBirth);
-    if (age === null || age < APP_CONFIG.eligibility.minAge || age > APP_CONFIG.eligibility.maxAge) {
+    const age = calculateAge(String(payload.dateOfBirth || ''));
+    if (
+      age === null ||
+      age < APP_CONFIG.eligibility.minAge ||
+      age > APP_CONFIG.eligibility.maxAge
+    ) {
       return Response.json(
-        { error: `Applicant age must be between ${APP_CONFIG.eligibility.minAge} and ${APP_CONFIG.eligibility.maxAge} years.` },
+        {
+          error: `Applicant age must be between ${APP_CONFIG.eligibility.minAge} and ${APP_CONFIG.eligibility.maxAge} years.`,
+        },
         { status: 400 }
       );
     }
@@ -73,9 +73,14 @@ export async function POST(request: Request) {
       );
     }
 
-    const transactionId = String(payload.transactionId || '').trim().toUpperCase();
+    const transactionId = String(payload.transactionId || '')
+      .trim()
+      .toUpperCase();
     if (!/^[A-Z0-9]{8,24}$/.test(transactionId)) {
-      return Response.json({ error: 'Invalid UPI Transaction ID / UTR format.' }, { status: 400 });
+      return Response.json(
+        { error: 'Invalid UPI Transaction ID / UTR format.' },
+        { status: 400 }
+      );
     }
     if (await PaymentModel.exists({ transactionId })) {
       return Response.json(
@@ -89,20 +94,12 @@ export async function POST(request: Request) {
       APP_CONFIG.pricing.packages[1];
     const breakdown = calculatePriceBreakdown(tier, Number(payload.sampleCount));
 
-    const screenshotRoot = path.join(process.cwd(), 'server', 'private_uploads', 'payment-screenshots');
-    await fs.mkdir(screenshotRoot, { recursive: true, mode: 0o700 });
-    const extension =
-      screenshot.type === 'image/png' ? '.png' : screenshot.type === 'image/webp' ? '.webp' : '.jpg';
-    const filename = `upi-screenshot-${Date.now()}-${crypto.randomBytes(6).toString('hex')}${extension}`;
-    screenshotPath = path.join(screenshotRoot, filename);
-    await fs.writeFile(screenshotPath, Buffer.from(await screenshot.arrayBuffer()), { mode: 0o600 });
-
     const registration = await RegistrationModel.create({
       registrationCode: String(payload.registrationCode).trim(),
       fullName: String(payload.fullName).trim(),
       email: String(payload.email).trim().toLowerCase(),
       phone: `+91${phone}`,
-      dateOfBirth: new Date(payload.dateOfBirth),
+      dateOfBirth: new Date(String(payload.dateOfBirth)),
       ageYears: age,
       city: String(payload.city).trim(),
       state: String(payload.state).trim(),
@@ -128,7 +125,9 @@ export async function POST(request: Request) {
         registrationId: registration._id,
         medicalHistory: String(payload.medicalHistory || 'None').trim(),
         chronicConditions: payload.chronicConditions === 'yes',
-        currentMedications: payload.currentMedications ? String(payload.currentMedications).trim() : null,
+        currentMedications: payload.currentMedications
+          ? String(payload.currentMedications).trim()
+          : null,
         smokingStatus: payload.smokingStatus,
         alcoholStatus: payload.alcoholStatus,
         recreationalDrugUse: payload.recreationalDrugUse === 'yes',
@@ -146,7 +145,6 @@ export async function POST(request: Request) {
         registrationFee: breakdown.registrationFee,
         gstAmount: breakdown.gstAmount,
         transactionId,
-        screenshotPath: path.relative(process.cwd(), screenshotPath),
         status: 'Pending Verification',
       });
     } catch (error) {
@@ -155,7 +153,6 @@ export async function POST(request: Request) {
         PaymentModel.deleteOne({ registrationId: registration._id }),
         RegistrationModel.deleteOne({ _id: registration._id }),
       ]);
-      if (screenshotPath) await fs.unlink(screenshotPath).catch(() => undefined);
       throw error;
     }
 
@@ -170,33 +167,38 @@ export async function POST(request: Request) {
       transactionId,
     });
 
-    return Response.json({
-      receipt: {
-        registrationUuid: String(registration._id),
-        registrationCode: registration.registrationCode,
-        donorName: registration.fullName,
-        email: registration.email,
-        phone: `+91 ${phone}`,
-        packageName: tier.name,
-        packageSlug: tier.slug,
-        sampleCount: breakdown.sampleCount,
-        payoutPerSample: breakdown.payoutPerSample,
-        estimatedDonorPayout: breakdown.estimatedDonorPayout,
-        registrationFee: breakdown.registrationFee,
-        gstRatePercent: breakdown.gstRatePercent,
-        gstAmount: breakdown.gstAmount,
-        totalAmount: breakdown.totalRegistrationPayable,
-        transactionId,
-        registrationStatus: 'Payment Under Verification',
-        paymentStatus: 'Pending Verification',
-        submittedAtIso: new Date().toISOString(),
-        emailSentNote: emailResult.note,
-      },
-    }, { status: 201 });
-  } catch (error) {
-    if (screenshotPath) await fs.unlink(screenshotPath).catch(() => undefined);
     return Response.json(
-      { error: error instanceof Error ? error.message : 'Registration submission failed.' },
+      {
+        receipt: {
+          registrationUuid: String(registration._id),
+          registrationCode: registration.registrationCode,
+          donorName: registration.fullName,
+          email: registration.email,
+          phone: `+91 ${phone}`,
+          packageName: tier.name,
+          packageSlug: tier.slug,
+          sampleCount: breakdown.sampleCount,
+          payoutPerSample: breakdown.payoutPerSample,
+          estimatedDonorPayout: breakdown.estimatedDonorPayout,
+          registrationFee: breakdown.registrationFee,
+          gstRatePercent: breakdown.gstRatePercent,
+          gstAmount: breakdown.gstAmount,
+          totalAmount: breakdown.totalRegistrationPayable,
+          transactionId,
+          registrationStatus: 'Payment Under Verification',
+          paymentStatus: 'Pending Verification',
+          submittedAtIso: new Date().toISOString(),
+          emailSentNote: emailResult.note,
+        },
+      },
+      { status: 201 }
+    );
+  } catch (error) {
+    return Response.json(
+      {
+        error:
+          error instanceof Error ? error.message : 'Registration submission failed.',
+      },
       { status: 500 }
     );
   }

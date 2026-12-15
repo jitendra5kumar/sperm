@@ -1615,6 +1615,7 @@ __turbopack_context__.s([
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$image$2d$component$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__Image__as__default$3e$__ = __turbopack_context__.i("[project]/node_modules/next/dist/client/image-component.js [app-ssr] (ecmascript) <export Image as default>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$qrcode$2f$lib$2f$index$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/qrcode/lib/index.js [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$copy$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Copy$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/copy.js [app-ssr] (ecmascript) <export default as Copy>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$check$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Check$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/check.js [app-ssr] (ecmascript) <export default as Check>");
@@ -1635,9 +1636,11 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$ToastConte
 ;
 ;
 ;
+;
 function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
     const { showToast } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$ToastContext$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useToast"])();
     const [qrDataUrl, setQrDataUrl] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('');
+    const [qrMode, setQrMode] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('dynamic');
     const [copiedField, setCopiedField] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
     const [screenshotPreview, setScreenshotPreview] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
     const cameraRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null);
@@ -1710,7 +1713,7 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                         children: "Pay Registration Fee via UPI"
                     }, void 0, false, {
                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                        lineNumber: 109,
+                        lineNumber: 111,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1718,13 +1721,13 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                         children: "Pay only the one-time registration charge via UPI app or QR code, then enter your UTR / Transaction ID and upload the payment screenshot."
                     }, void 0, false, {
                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                        lineNumber: 112,
+                        lineNumber: 114,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                lineNumber: 108,
+                lineNumber: 110,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1738,7 +1741,7 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                 children: "Registration ID"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 121,
+                                lineNumber: 123,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1746,13 +1749,13 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                 children: formData.registrationCode
                             }, void 0, false, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 122,
+                                lineNumber: 124,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                        lineNumber: 120,
+                        lineNumber: 122,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1762,7 +1765,7 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                 children: "Selected Plan"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 128,
+                                lineNumber: 130,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1775,13 +1778,13 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 129,
+                                lineNumber: 131,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                        lineNumber: 127,
+                        lineNumber: 129,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1794,7 +1797,7 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                         className: "h-4 w-4 text-emerald-700 shrink-0"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                        lineNumber: 137,
+                                        lineNumber: 139,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1802,13 +1805,13 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                         children: "You Will Receive (Payout)"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                        lineNumber: 138,
+                                        lineNumber: 140,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 136,
+                                lineNumber: 138,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1816,13 +1819,13 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                 children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$appConfig$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatInr"])(breakdown.estimatedDonorPayout)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 140,
+                                lineNumber: 142,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                        lineNumber: 135,
+                        lineNumber: 137,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1832,7 +1835,7 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                 children: "One-Time Registration Charge"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 146,
+                                lineNumber: 148,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1840,13 +1843,13 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                 children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$appConfig$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatInr"])(breakdown.registrationFee)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 147,
+                                lineNumber: 149,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                        lineNumber: 145,
+                        lineNumber: 147,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1860,7 +1863,7 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 153,
+                                lineNumber: 155,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1868,13 +1871,13 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                 children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$appConfig$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatInr"])(breakdown.gstAmount)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 154,
+                                lineNumber: 156,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                        lineNumber: 152,
+                        lineNumber: 154,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1885,7 +1888,7 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                 children: "Registration Fee Payable Now"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 158,
+                                lineNumber: 160,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1893,19 +1896,19 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                 children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$appConfig$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatInr"])(breakdown.totalRegistrationPayable)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 159,
+                                lineNumber: 161,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                        lineNumber: 157,
+                        lineNumber: 159,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                lineNumber: 119,
+                lineNumber: 121,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1918,7 +1921,7 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                 className: "h-5 w-5 text-sky-600"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 168,
+                                lineNumber: 170,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -1926,13 +1929,13 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                 children: "Pay Instantly via UPI"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 169,
+                                lineNumber: 171,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                        lineNumber: 167,
+                        lineNumber: 169,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -1943,7 +1946,7 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                 className: "h-5 w-5"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 179,
+                                lineNumber: 181,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1954,13 +1957,13 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 180,
+                                lineNumber: 182,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                        lineNumber: 175,
+                        lineNumber: 177,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1968,55 +1971,90 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                         children: "Works with GPay, PhonePe, Paytm, BHIM & all UPI apps"
                     }, void 0, false, {
                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                        lineNumber: 184,
+                        lineNumber: 186,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "flex flex-col items-center rounded-2xl border border-slate-100 bg-slate-50/70 p-4",
                         children: [
-                            qrDataUrl ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
-                                src: qrDataUrl,
-                                alt: `UPI QR Code for ${(0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$appConfig$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatInr"])(breakdown.totalRegistrationPayable)}`,
-                                className: "h-44 w-44 rounded-2xl border border-slate-200 bg-white p-2 shadow-xs"
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 191,
-                                columnNumber: 13
-                            }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "flex h-44 w-44 items-center justify-center rounded-2xl bg-white text-xs text-slate-400",
-                                children: "Generating QR..."
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 197,
-                                columnNumber: 13
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: "mt-2 text-xs font-semibold text-slate-700",
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "mb-3 grid w-full grid-cols-2 gap-1.5 rounded-xl bg-slate-200/70 p-1",
                                 children: [
-                                    "Scan QR to pay registration fee:",
-                                    ' ',
-                                    (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$appConfig$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatInr"])(breakdown.totalRegistrationPayable)
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                        type: "button",
+                                        onClick: ()=>setQrMode('dynamic'),
+                                        className: `min-h-[36px] rounded-lg px-2 text-[11px] font-bold transition-all ${qrMode === 'dynamic' ? 'bg-white text-sky-700 shadow-xs' : 'text-slate-600'}`,
+                                        children: "Auto-Amount QR"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
+                                        lineNumber: 193,
+                                        columnNumber: 13
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                        type: "button",
+                                        onClick: ()=>setQrMode('static'),
+                                        className: `min-h-[36px] rounded-lg px-2 text-[11px] font-bold transition-all ${qrMode === 'static' ? 'bg-white text-sky-700 shadow-xs' : 'text-slate-600'}`,
+                                        children: "PhonePe QR"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
+                                        lineNumber: 204,
+                                        columnNumber: 13
+                                    }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 201,
+                                lineNumber: 192,
+                                columnNumber: 11
+                            }, this),
+                            qrMode === 'dynamic' ? qrDataUrl ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                                src: qrDataUrl,
+                                alt: `UPI QR Code for ${(0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$appConfig$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatInr"])(breakdown.totalRegistrationPayable)}`,
+                                className: "h-48 w-48 rounded-2xl border border-slate-200 bg-white p-2 shadow-xs"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
+                                lineNumber: 219,
+                                columnNumber: 15
+                            }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "flex h-48 w-48 items-center justify-center rounded-2xl bg-white text-xs text-slate-400",
+                                children: "Generating QR..."
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
+                                lineNumber: 225,
+                                columnNumber: 15
+                            }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$image$2d$component$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__Image__as__default$3e$__["default"], {
+                                src: "/qr.jpeg",
+                                alt: `PhonePe QR Code for ${__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$appConfig$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["APP_CONFIG"].payment.upiId}`,
+                                width: 192,
+                                height: 192,
+                                className: "h-48 w-48 rounded-2xl border border-slate-200 bg-white object-contain p-2 shadow-xs"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
+                                lineNumber: 230,
+                                columnNumber: 13
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: "mt-2.5 text-xs font-semibold text-slate-700",
+                                children: qrMode === 'dynamic' ? `Scan QR to pay exact fee: ${(0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$appConfig$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatInr"])(breakdown.totalRegistrationPayable)}` : `Scan PhonePe QR & enter ${(0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$appConfig$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatInr"])(breakdown.totalRegistrationPayable)}`
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
+                                lineNumber: 239,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                 className: "text-[11px] text-slate-500",
                                 children: [
-                                    "Payee: ",
-                                    __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$appConfig$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["APP_CONFIG"].payment.payeeName
+                                    "UPI ID: ",
+                                    __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$appConfig$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["APP_CONFIG"].payment.upiId
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 205,
+                                lineNumber: 244,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                        lineNumber: 189,
+                        lineNumber: 191,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2030,7 +2068,7 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                         children: "UPI ID"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                        lineNumber: 213,
+                                        lineNumber: 252,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2038,13 +2076,13 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                         children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$appConfig$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["APP_CONFIG"].payment.upiId
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                        lineNumber: 214,
+                                        lineNumber: 253,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 212,
+                                lineNumber: 251,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2057,20 +2095,20 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                             className: "h-3.5 w-3.5 text-emerald-600"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                            lineNumber: 225,
+                                            lineNumber: 264,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                             children: "Copied"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                            lineNumber: 226,
+                                            lineNumber: 265,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                    lineNumber: 224,
+                                    lineNumber: 263,
                                     columnNumber: 15
                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
                                     children: [
@@ -2078,37 +2116,37 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                             className: "h-3.5 w-3.5"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                            lineNumber: 230,
+                                            lineNumber: 269,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                             children: "Copy"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                            lineNumber: 231,
+                                            lineNumber: 270,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                    lineNumber: 229,
+                                    lineNumber: 268,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 218,
+                                lineNumber: 257,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                        lineNumber: 211,
+                        lineNumber: 250,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                lineNumber: 166,
+                lineNumber: 168,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2121,7 +2159,7 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                 children: "Required After Paying"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 241,
+                                lineNumber: 280,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -2129,13 +2167,13 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                 children: "Submit Registration Fee Payment Proof"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 244,
+                                lineNumber: 283,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                        lineNumber: 240,
+                        lineNumber: 279,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2145,7 +2183,7 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                 children: "1. UPI Transaction ID / 12-Digit UTR Number *"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 250,
+                                lineNumber: 289,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -2158,7 +2196,7 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                 className: "min-h-[52px] w-full rounded-2xl border border-slate-300 bg-slate-50/50 px-4 font-mono text-base font-semibold text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 253,
+                                lineNumber: 292,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2166,13 +2204,13 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                 children: "Each transaction ID can only be submitted once."
                             }, void 0, false, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 264,
+                                lineNumber: 303,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                        lineNumber: 249,
+                        lineNumber: 288,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2182,7 +2220,7 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                 children: "2. Upload Payment Screenshot *"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 270,
+                                lineNumber: 309,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -2194,7 +2232,7 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                 className: "hidden"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 274,
+                                lineNumber: 313,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -2205,7 +2243,7 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                 className: "hidden"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 282,
+                                lineNumber: 321,
                                 columnNumber: 11
                             }, this),
                             formData.paymentScreenshotFile ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2217,7 +2255,7 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                         className: "h-14 w-14 rounded-xl object-cover border border-emerald-200"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                        lineNumber: 293,
+                                        lineNumber: 332,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2230,7 +2268,7 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                                         className: "h-3.5 w-3.5 shrink-0"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                                        lineNumber: 301,
+                                                        lineNumber: 340,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2238,13 +2276,13 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                                         children: formData.paymentScreenshotFile.name
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                                        lineNumber: 302,
+                                                        lineNumber: 341,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                                lineNumber: 300,
+                                                lineNumber: 339,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2255,13 +2293,13 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                                lineNumber: 306,
+                                                lineNumber: 345,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                        lineNumber: 299,
+                                        lineNumber: 338,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2275,18 +2313,18 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                             className: "h-4 w-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                            lineNumber: 316,
+                                            lineNumber: 355,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                        lineNumber: 310,
+                                        lineNumber: 349,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 291,
+                                lineNumber: 330,
                                 columnNumber: 13
                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "grid grid-cols-2 gap-2.5",
@@ -2300,20 +2338,20 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                                 className: "h-4 w-4 shrink-0"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                                lineNumber: 326,
+                                                lineNumber: 365,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 children: "Upload Screenshot"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                                lineNumber: 327,
+                                                lineNumber: 366,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                        lineNumber: 321,
+                                        lineNumber: 360,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2325,44 +2363,44 @@ function Step7CustomPayment({ selectedPkg, formData, updateForm }) {
                                                 className: "h-4 w-4 shrink-0"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                                lineNumber: 335,
+                                                lineNumber: 374,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 children: "Use Camera"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                                lineNumber: 336,
+                                                lineNumber: 375,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                        lineNumber: 330,
+                                        lineNumber: 369,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                                lineNumber: 320,
+                                lineNumber: 359,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                        lineNumber: 269,
+                        lineNumber: 308,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-                lineNumber: 239,
+                lineNumber: 278,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/register/Step7CustomPayment.tsx",
-        lineNumber: 107,
+        lineNumber: 109,
         columnNumber: 5
     }, this);
 }

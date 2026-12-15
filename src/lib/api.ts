@@ -54,9 +54,6 @@ export async function submitCompleteRegistration(
     throw new Error('Payment screenshot is missing.');
   }
 
-  const multipart = new FormData();
-  multipart.append('paymentScreenshot', form.paymentScreenshotFile);
-
   const jsonPayload = {
     registrationCode: form.registrationCode,
     fullName: form.fullName.trim(),
@@ -86,11 +83,10 @@ export async function submitCompleteRegistration(
     transactionId: form.transactionId.trim().toUpperCase(),
   };
 
-  multipart.append('payload', JSON.stringify(jsonPayload));
-
   const res = await fetch(`${API_BASE}/api/registrations`, {
     method: 'POST',
-    body: multipart,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(jsonPayload),
   });
 
   const data = await parseJsonSafe(res);

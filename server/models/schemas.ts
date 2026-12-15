@@ -122,7 +122,7 @@ const paymentSchema = new Schema(
       unique: true,
       index: true,
     },
-    screenshotPath: { type: String, required: true },
+    screenshotPath: { type: String, default: null },
     status: {
       type: String,
       required: true,
