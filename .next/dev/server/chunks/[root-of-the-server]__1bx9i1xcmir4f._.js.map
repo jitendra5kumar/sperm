@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///Users/apple/Desktop/jk/sperm/app/api/health/route.ts"],"sourcesContent":["export const runtime = 'nodejs';\n\nexport async function GET() {\n  return Response.json({ ok: true, database: 'mongodb' });\n}\n"],"names":["runtime","GET","Response","json","ok","database"],"mappings":";;;;;;AAAO,MAAMA,UAAU;AAEhB,eAAeC;IACpB,OAAOC,SAASC,IAAI,CAAC;QAAEC,IAAI;QAAMC,UAAU;IAAU;AACvD"}}]
+}

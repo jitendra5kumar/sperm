@@ -1,0 +1,2 @@
+# Private non-public storage directory for donor ID documents, photographs, and UPI screenshots.
+# Files in this folder are never served publicly over HTTP.

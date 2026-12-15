@@ -1,0 +1,11 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../app/privacy/page.tsx"],"sourcesContent":["import { PrivacyPolicyPage } from '../../src/views/LegalPages';\n\nexport default function Page() {\n  return <PrivacyPolicyPage />;\n}\n"],"names":["Page"],"mappings":"gBAAA,EAAA,EAAA,CAAA,CAAA,wBAEe,SAASA,EACtB,MAAO,CAAA,EAAA,EAAA,GAAA,EAAC,EAAA,CAAiB,CAAA,CAAA,EAC3B"}},
+    {"offset": {"line": 0, "column": 123}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 130}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 274}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 281}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 309}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}
