@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import QRCode from 'qrcode';
 import {
   Copy,
@@ -35,6 +36,7 @@ export function Step7CustomPayment({
 }: Props) {
   const { showToast } = useToast();
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
+  const [qrMode, setQrMode] = useState<'dynamic' | 'static'>('dynamic');
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [screenshotPreview, setScreenshotPreview] = useState<string | null>(null);
 
@@ -185,25 +187,62 @@ export function Step7CustomPayment({
           Works with GPay, PhonePe, Paytm, BHIM & all UPI apps
         </p>
 
-        {/* Dynamic QR Code */}
+        {/* UPI QR Code (Dynamic Auto-Amount QR from in3win@axl + Uploaded PhonePe QR) */}
         <div className="flex flex-col items-center rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
-          {qrDataUrl ? (
-            <img
-              src={qrDataUrl}
-              alt={`UPI QR Code for ${formatInr(breakdown.totalRegistrationPayable)}`}
-              className="h-44 w-44 rounded-2xl border border-slate-200 bg-white p-2 shadow-xs"
-            />
+          <div className="mb-3 grid w-full grid-cols-2 gap-1.5 rounded-xl bg-slate-200/70 p-1">
+            <button
+              type="button"
+              onClick={() => setQrMode('dynamic')}
+              className={`min-h-[36px] rounded-lg px-2 text-[11px] font-bold transition-all ${
+                qrMode === 'dynamic'
+                  ? 'bg-white text-sky-700 shadow-xs'
+                  : 'text-slate-600'
+              }`}
+            >
+              Auto-Amount QR
+            </button>
+            <button
+              type="button"
+              onClick={() => setQrMode('static')}
+              className={`min-h-[36px] rounded-lg px-2 text-[11px] font-bold transition-all ${
+                qrMode === 'static'
+                  ? 'bg-white text-sky-700 shadow-xs'
+                  : 'text-slate-600'
+              }`}
+            >
+              PhonePe QR
+            </button>
+          </div>
+
+          {qrMode === 'dynamic' ? (
+            qrDataUrl ? (
+              <img
+                src={qrDataUrl}
+                alt={`UPI QR Code for ${formatInr(breakdown.totalRegistrationPayable)}`}
+                className="h-48 w-48 rounded-2xl border border-slate-200 bg-white p-2 shadow-xs"
+              />
+            ) : (
+              <div className="flex h-48 w-48 items-center justify-center rounded-2xl bg-white text-xs text-slate-400">
+                Generating QR...
+              </div>
+            )
           ) : (
-            <div className="flex h-44 w-44 items-center justify-center rounded-2xl bg-white text-xs text-slate-400">
-              Generating QR...
-            </div>
+            <Image
+              src="/qr.jpeg"
+              alt={`PhonePe QR Code for ${APP_CONFIG.payment.upiId}`}
+              width={192}
+              height={192}
+              className="h-48 w-48 rounded-2xl border border-slate-200 bg-white object-contain p-2 shadow-xs"
+            />
           )}
-          <span className="mt-2 text-xs font-semibold text-slate-700">
-            Scan QR to pay registration fee:{' '}
-            {formatInr(breakdown.totalRegistrationPayable)}
+
+          <span className="mt-2.5 text-xs font-semibold text-slate-700">
+            {qrMode === 'dynamic'
+              ? `Scan QR to pay exact fee: ${formatInr(breakdown.totalRegistrationPayable)}`
+              : `Scan PhonePe QR & enter ${formatInr(breakdown.totalRegistrationPayable)}`}
           </span>
           <span className="text-[11px] text-slate-500">
-            Payee: {APP_CONFIG.payment.payeeName}
+            UPI ID: {APP_CONFIG.payment.upiId}
           </span>
         </div>
 

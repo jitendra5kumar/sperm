@@ -53,8 +53,8 @@ export const APP_CONFIG = {
 
   // 3. Manual UPI Payment Details (No Payment Gateway)
   payment: {
-    payeeName: 'Genesis Donor Care Healthcare Pvt Ltd',
-    upiId: 'yourbrand.donor@okicici',
+    payeeName: 'Genesis Donor Care',
+    upiId: 'in3win@axl',
     currency: 'INR',
   },
 
@@ -183,12 +183,10 @@ export function formatInr(amount: number): string {
 }
 
 export function buildUpiDeepLink(totalAmount: number, registrationCode: string): string {
-  const params = new URLSearchParams({
-    pa: APP_CONFIG.payment.upiId,
-    pn: APP_CONFIG.payment.payeeName,
-    am: totalAmount.toFixed(2),
-    cu: APP_CONFIG.payment.currency,
-    tn: `Donor Reg ${registrationCode}`,
-  });
-  return `upi://pay?${params.toString()}`;
+  const pa = encodeURIComponent(APP_CONFIG.payment.upiId);
+  const pn = encodeURIComponent(APP_CONFIG.payment.payeeName);
+  const am = totalAmount.toFixed(2);
+  const cu = encodeURIComponent(APP_CONFIG.payment.currency);
+  const tn = encodeURIComponent(`Donor Reg ${registrationCode}`);
+  return `upi://pay?pa=${pa}&pn=${pn}&am=${am}&cu=${cu}&tn=${tn}`;
 }
