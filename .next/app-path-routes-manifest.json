@@ -1,0 +1,21 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/about/page": "/about",
+  "/admin/page": "/admin",
+  "/api/admin/registrations/route": "/api/admin/registrations",
+  "/api/contact/route": "/api/contact",
+  "/api/health/route": "/api/health",
+  "/api/packages/route": "/api/packages",
+  "/api/payments/check-utr/route": "/api/payments/check-utr",
+  "/api/registrations/progress/route": "/api/registrations/progress",
+  "/api/registrations/route": "/api/registrations",
+  "/contact/page": "/contact",
+  "/eligibility/page": "/eligibility",
+  "/packages/page": "/packages",
+  "/page": "/",
+  "/privacy/page": "/privacy",
+  "/register/page": "/register",
+  "/success/page": "/success",
+  "/terms/page": "/terms"
+}

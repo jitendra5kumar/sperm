@@ -1,8 +1,5 @@
 export type BloodGroup = 'A+' | 'A-' | 'B+' | 'B-' | 'AB+' | 'AB-' | 'O+' | 'O-';
 
-export type SmokingStatus = 'never' | 'occasional' | 'regular';
-export type AlcoholStatus = 'none' | 'occasional' | 'heavy';
-
 export interface RegistrationFormData {
   // Pre-assigned identifiers for session
   registrationUuid: string;
@@ -13,28 +10,11 @@ export interface RegistrationFormData {
   email: string;
   phone: string;
 
-  // Step 2: Personal Details
+  // Step 1: Personal Details
   dateOfBirth: string;
-  city: string;
-  state: string;
   heightCm: string;
   weightKg: string;
   bloodGroup: BloodGroup | '';
-  education: string;
-  occupation: string;
-
-  // Step 3: Health Questionnaire
-  medicalHistory: string;
-  chronicConditions: 'no' | 'yes' | '';
-  currentMedications: string;
-  smokingStatus: SmokingStatus | '';
-  alcoholStatus: AlcoholStatus | '';
-  recreationalDrugUse: 'no' | 'yes' | '';
-  familyGeneticConditions: 'no' | 'yes' | '';
-  geneticConditionDetails: string;
-  recentHighRiskTravel: 'no' | 'yes' | '';
-  recentTravelDetails: string;
-  knownInfections: 'no' | 'yes' | '';
 
   // Step 4: Package Selection
   packageSlug: 'starter' | 'standard' | 'premium' | 'custom';

@@ -46,6 +46,26 @@ export async function isTransactionIdAlreadyUsed(
   return Boolean(data.used);
 }
 
+export async function saveRegistrationProgress(
+  form: RegistrationFormData,
+  currentStep: number,
+  status: 'In Progress' | 'Submitted' = 'In Progress'
+): Promise<void> {
+  await fetch(`${API_BASE}/api/registrations/progress`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      registrationUuid: form.registrationUuid,
+      registrationCode: form.registrationCode,
+      fullName: form.fullName,
+      email: form.email,
+      phone: normalizeIndianPhone(form.phone),
+      currentStep,
+      status,
+    }),
+  }).catch(() => undefined);
+}
+
 export async function submitCompleteRegistration(
   form: RegistrationFormData,
   selectedPkg: PackageTierConfig
@@ -55,29 +75,15 @@ export async function submitCompleteRegistration(
   }
 
   const jsonPayload = {
+    registrationUuid: form.registrationUuid,
     registrationCode: form.registrationCode,
     fullName: form.fullName.trim(),
     email: form.email.trim().toLowerCase(),
     phone: normalizeIndianPhone(form.phone),
     dateOfBirth: form.dateOfBirth,
-    city: form.city.trim(),
-    state: form.state.trim(),
     heightCm: Number(form.heightCm),
     weightKg: Number(form.weightKg),
     bloodGroup: form.bloodGroup,
-    education: form.education.trim(),
-    occupation: form.occupation.trim(),
-    medicalHistory: form.medicalHistory.trim(),
-    chronicConditions: form.chronicConditions,
-    currentMedications: form.currentMedications.trim(),
-    smokingStatus: form.smokingStatus,
-    alcoholStatus: form.alcoholStatus,
-    recreationalDrugUse: form.recreationalDrugUse,
-    familyGeneticConditions: form.familyGeneticConditions,
-    geneticConditionDetails: form.geneticConditionDetails.trim(),
-    recentHighRiskTravel: form.recentHighRiskTravel,
-    recentTravelDetails: form.recentTravelDetails.trim(),
-    knownInfections: form.knownInfections,
     packageSlug: selectedPkg.slug,
     sampleCount: form.sampleCount,
     transactionId: form.transactionId.trim().toUpperCase(),

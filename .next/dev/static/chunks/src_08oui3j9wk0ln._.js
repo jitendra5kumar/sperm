@@ -860,24 +860,9 @@ function createInitialFormState(packageSlug = 'standard', sampleCount = 10) {
         email: '',
         phone: '',
         dateOfBirth: '',
-        city: '',
-        state: '',
         heightCm: '',
         weightKg: '',
         bloodGroup: '',
-        education: '',
-        occupation: '',
-        medicalHistory: '',
-        chronicConditions: '',
-        currentMedications: '',
-        smokingStatus: '',
-        alcoholStatus: '',
-        recreationalDrugUse: '',
-        familyGeneticConditions: '',
-        geneticConditionDetails: '',
-        recentHighRiskTravel: '',
-        recentTravelDetails: '',
-        knownInfections: '',
         packageSlug,
         sampleCount,
         transactionId: '',
@@ -959,7 +944,7 @@ function RegistrationProvider({ children }) {
         children: children
     }, void 0, false, {
         fileName: "[project]/src/context/RegistrationContext.tsx",
-        lineNumber: 121,
+        lineNumber: 106,
         columnNumber: 5
     }, this);
 }
@@ -1125,6 +1110,8 @@ __turbopack_context__.s([
     ()=>fetchAvailablePackages,
     "isTransactionIdAlreadyUsed",
     ()=>isTransactionIdAlreadyUsed,
+    "saveRegistrationProgress",
+    ()=>saveRegistrationProgress,
     "submitCompleteRegistration",
     ()=>submitCompleteRegistration,
     "submitContactMessage",
@@ -1165,44 +1152,47 @@ async function isTransactionIdAlreadyUsed(rawUtr) {
     }
     return Boolean(data.used);
 }
+async function saveRegistrationProgress(form, currentStep, status = 'In Progress') {
+    await fetch(`${API_BASE}/api/registrations/progress`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            registrationUuid: form.registrationUuid,
+            registrationCode: form.registrationCode,
+            fullName: form.fullName,
+            email: form.email,
+            phone: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$validation$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["normalizeIndianPhone"])(form.phone),
+            currentStep,
+            status
+        })
+    }).catch(()=>undefined);
+}
 async function submitCompleteRegistration(form, selectedPkg) {
     if (!form.paymentScreenshotFile) {
         throw new Error('Payment screenshot is missing.');
     }
-    const multipart = new FormData();
-    multipart.append('paymentScreenshot', form.paymentScreenshotFile);
     const jsonPayload = {
+        registrationUuid: form.registrationUuid,
         registrationCode: form.registrationCode,
         fullName: form.fullName.trim(),
         email: form.email.trim().toLowerCase(),
         phone: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$validation$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["normalizeIndianPhone"])(form.phone),
         dateOfBirth: form.dateOfBirth,
-        city: form.city.trim(),
-        state: form.state.trim(),
         heightCm: Number(form.heightCm),
         weightKg: Number(form.weightKg),
         bloodGroup: form.bloodGroup,
-        education: form.education.trim(),
-        occupation: form.occupation.trim(),
-        medicalHistory: form.medicalHistory.trim(),
-        chronicConditions: form.chronicConditions,
-        currentMedications: form.currentMedications.trim(),
-        smokingStatus: form.smokingStatus,
-        alcoholStatus: form.alcoholStatus,
-        recreationalDrugUse: form.recreationalDrugUse,
-        familyGeneticConditions: form.familyGeneticConditions,
-        geneticConditionDetails: form.geneticConditionDetails.trim(),
-        recentHighRiskTravel: form.recentHighRiskTravel,
-        recentTravelDetails: form.recentTravelDetails.trim(),
-        knownInfections: form.knownInfections,
         packageSlug: selectedPkg.slug,
         sampleCount: form.sampleCount,
         transactionId: form.transactionId.trim().toUpperCase()
     };
-    multipart.append('payload', JSON.stringify(jsonPayload));
     const res = await fetch(`${API_BASE}/api/registrations`, {
         method: 'POST',
-        body: multipart
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(jsonPayload)
     });
     const data = await parseJsonSafe(res);
     if (!res.ok || !data.receipt) {
@@ -1232,8 +1222,6 @@ if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelper
 __turbopack_context__.s([
     "calculateAgeFromDob",
     ()=>calculateAgeFromDob,
-    "evaluateHealthEligibility",
-    ()=>evaluateHealthEligibility,
     "generateRegistrationCode",
     ()=>generateRegistrationCode,
     "getAgeRangeSummary",
@@ -1281,28 +1269,6 @@ function isValidUtr(raw) {
     const trimmed = raw.trim();
     // Standard Indian UPI UTR is 12 digits; bank IMPS/NEFT/UPI refs can be 8-22 alphanumeric characters
     return /^[A-Za-z0-9]{8,24}$/.test(trimmed);
-}
-function evaluateHealthEligibility(data) {
-    const reasons = [];
-    if (data.knownInfections === 'yes') {
-        reasons.push('Known infectious conditions (such as HIV, Hepatitis B/C, Syphilis, HTLV, or active STIs) prevent registration under medical safety protocols.');
-    }
-    if (data.recreationalDrugUse === 'yes') {
-        reasons.push('Current or past recreational / intravenous substance use does not meet clinical donor safety guidelines.');
-    }
-    if (data.alcoholStatus === 'heavy') {
-        reasons.push('Heavy alcohol use or dependency makes applicants ineligible under donor screening criteria.');
-    }
-    if (data.familyGeneticConditions === 'yes') {
-        reasons.push('Known hereditary or chromosomal genetic conditions in immediate family history preclude donor eligibility.');
-    }
-    if (data.smokingStatus === 'regular') {
-        reasons.push('Regular or heavy tobacco use significantly impacts sample parameters and disqualifies initial donor registration.');
-    }
-    return {
-        eligible: reasons.length === 0,
-        reasons
-    };
 }
 function validateDocumentFile(file, allowPdf, label) {
     if (!file) {

@@ -35,12 +35,16 @@ async function GET(request) {
             createdAt: -1
         }).lean();
         const payments = await __TURBOPACK__imported__module__$5b$project$5d2f$server$2f$models$2f$schemas$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["PaymentModel"].find({}).select('registrationId transactionId amount status').lean();
+        const progressRecords = await __TURBOPACK__imported__module__$5b$project$5d2f$server$2f$models$2f$schemas$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["RegistrationProgressModel"].find({}).sort({
+            updatedAt: -1
+        }).lean();
         const paymentByRegistration = new Map(payments.map((payment)=>[
                 String(payment.registrationId),
                 payment
             ]));
         const orders = registrations.map((registration)=>{
             const payment = paymentByRegistration.get(String(registration._id));
+            const progress = progressRecords.find((item)=>item.registrationCode === registration.registrationCode);
             return {
                 id: String(registration._id),
                 registrationCode: registration.registrationCode,
@@ -55,13 +59,30 @@ async function GET(request) {
                 transactionId: payment?.transactionId || '',
                 registrationStatus: registration.status,
                 paymentStatus: payment?.status || 'Pending Verification',
-                submittedAt: registration.createdAt
+                submittedAt: registration.createdAt,
+                currentStep: progress?.currentStep || 3,
+                maxStepReached: progress?.maxStepReached || 3,
+                stepName: progress?.stepName || 'UPI Payment',
+                progressStatus: progress?.status || 'Submitted'
             };
         });
         return Response.json({
             orders,
+            activeUsers: progressRecords.filter((item)=>item.status !== 'Submitted').map((item)=>({
+                    registrationUuid: item.registrationUuid,
+                    registrationCode: item.registrationCode,
+                    fullName: item.fullName,
+                    email: item.email,
+                    phone: item.phone,
+                    currentStep: item.currentStep,
+                    maxStepReached: item.maxStepReached,
+                    stepName: item.stepName,
+                    progressStatus: item.status,
+                    updatedAt: item.updatedAt
+                })),
             summary: {
                 total: orders.length,
+                inProgress: progressRecords.filter((item)=>item.status !== 'Submitted').length,
                 underVerification: orders.filter((order)=>order.registrationStatus === 'Payment Under Verification').length,
                 approved: orders.filter((order)=>order.registrationStatus === 'Approved').length,
                 paymentRejected: orders.filter((order)=>order.paymentStatus === 'Payment Rejected').length
@@ -118,7 +139,9 @@ __turbopack_context__.s([
     "PaymentModel",
     ()=>PaymentModel,
     "RegistrationModel",
-    ()=>RegistrationModel
+    ()=>RegistrationModel,
+    "RegistrationProgressModel",
+    ()=>RegistrationProgressModel
 ]);
 var __TURBOPACK__imported__module__$5b$externals$5d2f$mongoose__$5b$external$5d$__$28$mongoose$2c$__cjs$2c$__$5b$project$5d2f$node_modules$2f$mongoose$29$__ = __turbopack_context__.i("[externals]/mongoose [external] (mongoose, cjs, [project]/node_modules/mongoose)");
 ;
@@ -223,16 +246,6 @@ const registrationSchema = new __TURBOPACK__imported__module__$5b$externals$5d2f
         min: 18,
         max: 60
     },
-    city: {
-        type: String,
-        required: true,
-        trim: true
-    },
-    state: {
-        type: String,
-        required: true,
-        trim: true
-    },
     heightCm: {
         type: Number,
         required: true,
@@ -258,16 +271,6 @@ const registrationSchema = new __TURBOPACK__imported__module__$5b$externals$5d2f
             'O+',
             'O-'
         ]
-    },
-    education: {
-        type: String,
-        required: true,
-        trim: true
-    },
-    occupation: {
-        type: String,
-        required: true,
-        trim: true
     },
     packageSlug: {
         type: String,
@@ -443,7 +446,7 @@ const paymentSchema = new __TURBOPACK__imported__module__$5b$externals$5d2f$mong
     },
     screenshotPath: {
         type: String,
-        required: true
+        default: null
     },
     status: {
         type: String,
@@ -463,7 +466,66 @@ const paymentSchema = new __TURBOPACK__imported__module__$5b$externals$5d2f$mong
     collection: 'payments',
     timestamps: true
 });
-// 5. Contact Messages Collection
+// 5. Registration Progress Collection
+const registrationProgressSchema = new __TURBOPACK__imported__module__$5b$externals$5d2f$mongoose__$5b$external$5d$__$28$mongoose$2c$__cjs$2c$__$5b$project$5d2f$node_modules$2f$mongoose$29$__["Schema"]({
+    registrationUuid: {
+        type: String,
+        required: true,
+        unique: true,
+        trim: true
+    },
+    registrationCode: {
+        type: String,
+        required: true,
+        trim: true
+    },
+    fullName: {
+        type: String,
+        default: '',
+        trim: true
+    },
+    email: {
+        type: String,
+        default: '',
+        trim: true,
+        lowercase: true
+    },
+    phone: {
+        type: String,
+        default: '',
+        trim: true
+    },
+    currentStep: {
+        type: Number,
+        required: true,
+        min: 1,
+        max: 3
+    },
+    maxStepReached: {
+        type: Number,
+        required: true,
+        min: 1,
+        max: 3
+    },
+    stepName: {
+        type: String,
+        required: true,
+        trim: true
+    },
+    status: {
+        type: String,
+        required: true,
+        enum: [
+            'In Progress',
+            'Submitted'
+        ],
+        default: 'In Progress'
+    }
+}, {
+    collection: 'registration_progress',
+    timestamps: true
+});
+// 6. Contact Messages Collection
 const contactMessageSchema = new __TURBOPACK__imported__module__$5b$externals$5d2f$mongoose__$5b$external$5d$__$28$mongoose$2c$__cjs$2c$__$5b$project$5d2f$node_modules$2f$mongoose$29$__["Schema"]({
     fullName: {
         type: String,
@@ -498,6 +560,7 @@ const PackageModel = __TURBOPACK__imported__module__$5b$externals$5d2f$mongoose_
 const RegistrationModel = __TURBOPACK__imported__module__$5b$externals$5d2f$mongoose__$5b$external$5d$__$28$mongoose$2c$__cjs$2c$__$5b$project$5d2f$node_modules$2f$mongoose$29$__["default"].models.Registration || __TURBOPACK__imported__module__$5b$externals$5d2f$mongoose__$5b$external$5d$__$28$mongoose$2c$__cjs$2c$__$5b$project$5d2f$node_modules$2f$mongoose$29$__["default"].model('Registration', registrationSchema);
 const HealthQuestionnaireModel = __TURBOPACK__imported__module__$5b$externals$5d2f$mongoose__$5b$external$5d$__$28$mongoose$2c$__cjs$2c$__$5b$project$5d2f$node_modules$2f$mongoose$29$__["default"].models.HealthQuestionnaire || __TURBOPACK__imported__module__$5b$externals$5d2f$mongoose__$5b$external$5d$__$28$mongoose$2c$__cjs$2c$__$5b$project$5d2f$node_modules$2f$mongoose$29$__["default"].model('HealthQuestionnaire', healthQuestionnaireSchema);
 const PaymentModel = __TURBOPACK__imported__module__$5b$externals$5d2f$mongoose__$5b$external$5d$__$28$mongoose$2c$__cjs$2c$__$5b$project$5d2f$node_modules$2f$mongoose$29$__["default"].models.Payment || __TURBOPACK__imported__module__$5b$externals$5d2f$mongoose__$5b$external$5d$__$28$mongoose$2c$__cjs$2c$__$5b$project$5d2f$node_modules$2f$mongoose$29$__["default"].model('Payment', paymentSchema);
+const RegistrationProgressModel = __TURBOPACK__imported__module__$5b$externals$5d2f$mongoose__$5b$external$5d$__$28$mongoose$2c$__cjs$2c$__$5b$project$5d2f$node_modules$2f$mongoose$29$__["default"].models.RegistrationProgress || __TURBOPACK__imported__module__$5b$externals$5d2f$mongoose__$5b$external$5d$__$28$mongoose$2c$__cjs$2c$__$5b$project$5d2f$node_modules$2f$mongoose$29$__["default"].model('RegistrationProgress', registrationProgressSchema);
 const ContactMessageModel = __TURBOPACK__imported__module__$5b$externals$5d2f$mongoose__$5b$external$5d$__$28$mongoose$2c$__cjs$2c$__$5b$project$5d2f$node_modules$2f$mongoose$29$__["default"].models.ContactMessage || __TURBOPACK__imported__module__$5b$externals$5d2f$mongoose__$5b$external$5d$__$28$mongoose$2c$__cjs$2c$__$5b$project$5d2f$node_modules$2f$mongoose$29$__["default"].model('ContactMessage', contactMessageSchema);
 }),"[project]/server/seedPackages.ts [app-route] (ecmascript)",((__turbopack_context__) => {
 
@@ -581,8 +644,8 @@ const APP_CONFIG = {
     },
     // 3. Manual UPI Payment Details (No Payment Gateway)
     payment: {
-        payeeName: 'Genesis Donor Care Healthcare Pvt Ltd',
-        upiId: 'yourbrand.donor@okicici',
+        payeeName: 'Genesis Donor Care',
+        upiId: 'in3win@axl',
         currency: 'INR'
     },
     // 4. Donor Packages: Per-Plan Registration Charge (₹200 to ₹500) + Donor Payout
@@ -693,14 +756,12 @@ function formatInr(amount) {
     }).format(amount);
 }
 function buildUpiDeepLink(totalAmount, registrationCode) {
-    const params = new URLSearchParams({
-        pa: APP_CONFIG.payment.upiId,
-        pn: APP_CONFIG.payment.payeeName,
-        am: totalAmount.toFixed(2),
-        cu: APP_CONFIG.payment.currency,
-        tn: `Donor Reg ${registrationCode}`
-    });
-    return `upi://pay?${params.toString()}`;
+    const pa = encodeURIComponent(APP_CONFIG.payment.upiId);
+    const pn = encodeURIComponent(APP_CONFIG.payment.payeeName);
+    const am = totalAmount.toFixed(2);
+    const cu = encodeURIComponent(APP_CONFIG.payment.currency);
+    const tn = encodeURIComponent(`Donor Reg ${registrationCode}`);
+    return `upi://pay?pa=${pa}&pn=${pn}&am=${am}&cu=${cu}&tn=${tn}`;
 }
 })]})(),"[externals]/crypto [external] (crypto, cjs)",((__turbopack_context__, module, exports) => {
 

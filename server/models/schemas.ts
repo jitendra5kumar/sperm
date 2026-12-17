@@ -30,8 +30,6 @@ const registrationSchema = new Schema(
     phone: { type: String, required: true, trim: true },
     dateOfBirth: { type: Date, required: true },
     ageYears: { type: Number, required: true, min: 18, max: 60 },
-    city: { type: String, required: true, trim: true },
-    state: { type: String, required: true, trim: true },
     heightCm: { type: Number, required: true, min: 120, max: 240 },
     weightKg: { type: Number, required: true, min: 35, max: 200 },
     bloodGroup: {
@@ -39,8 +37,6 @@ const registrationSchema = new Schema(
       required: true,
       enum: ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'],
     },
-    education: { type: String, required: true, trim: true },
-    occupation: { type: String, required: true, trim: true },
     packageSlug: { type: String, required: true },
     packageName: { type: String, required: true },
     sampleCount: { type: Number, required: true, min: 1 },
@@ -134,7 +130,28 @@ const paymentSchema = new Schema(
   { collection: 'payments', timestamps: true }
 );
 
-// 5. Contact Messages Collection
+// 5. Registration Progress Collection
+const registrationProgressSchema = new Schema(
+  {
+    registrationUuid: { type: String, required: true, unique: true, trim: true },
+    registrationCode: { type: String, required: true, trim: true },
+    fullName: { type: String, default: '' , trim: true },
+    email: { type: String, default: '', trim: true, lowercase: true },
+    phone: { type: String, default: '', trim: true },
+    currentStep: { type: Number, required: true, min: 1, max: 3 },
+    maxStepReached: { type: Number, required: true, min: 1, max: 3 },
+    stepName: { type: String, required: true, trim: true },
+    status: {
+      type: String,
+      required: true,
+      enum: ['In Progress', 'Submitted'],
+      default: 'In Progress',
+    },
+  },
+  { collection: 'registration_progress', timestamps: true }
+);
+
+// 6. Contact Messages Collection
 const contactMessageSchema = new Schema(
   {
     fullName: { type: String, required: true, trim: true },
@@ -157,6 +174,9 @@ export const HealthQuestionnaireModel =
   mongoose.model('HealthQuestionnaire', healthQuestionnaireSchema);
 export const PaymentModel =
   mongoose.models.Payment || mongoose.model('Payment', paymentSchema);
+export const RegistrationProgressModel =
+  mongoose.models.RegistrationProgress ||
+  mongoose.model('RegistrationProgress', registrationProgressSchema);
 export const ContactMessageModel =
   mongoose.models.ContactMessage ||
   mongoose.model('ContactMessage', contactMessageSchema);

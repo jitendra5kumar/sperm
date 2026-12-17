@@ -13,6 +13,7 @@ import {
   HealthQuestionnaireModel,
   PaymentModel,
   ContactMessageModel,
+  RegistrationProgressModel,
 } from './models/schemas.ts';
 import { seedDefaultPackages } from './seedPackages.ts';
 import { sendRegistrationConfirmationEmail } from './mailer.ts';
@@ -183,19 +184,6 @@ app.post(
         return;
       }
 
-      if (
-        payload.knownInfections === 'yes' ||
-        payload.recreationalDrugUse === 'yes' ||
-        payload.alcoholStatus === 'heavy' ||
-        payload.familyGeneticConditions === 'yes' ||
-        payload.smokingStatus === 'regular'
-      ) {
-        res.status(400).json({
-          error: 'Applicant does not meet medical screening eligibility criteria.',
-        });
-        return;
-      }
-
       const normalizedUtr = String(payload.transactionId || '')
         .trim()
         .toUpperCase();
@@ -230,13 +218,9 @@ app.post(
         phone: `+91${normalizedPhone}`,
         dateOfBirth: new Date(payload.dateOfBirth),
         ageYears,
-        city: String(payload.city).trim(),
-        state: String(payload.state).trim(),
         heightCm: Number(payload.heightCm),
         weightKg: Number(payload.weightKg),
         bloodGroup: payload.bloodGroup,
-        education: String(payload.education).trim(),
-        occupation: String(payload.occupation).trim(),
         packageSlug: tierConfig.slug,
         packageName: tierConfig.name,
         sampleCount: breakdown.sampleCount,
@@ -249,25 +233,25 @@ app.post(
         status: 'Payment Under Verification',
       });
 
-      try {
-        await HealthQuestionnaireModel.create({
-          registrationId: registrationDoc._id,
-          medicalHistory: String(payload.medicalHistory || 'None').trim(),
-          chronicConditions: payload.chronicConditions === 'yes',
-          currentMedications: payload.currentMedications
-            ? String(payload.currentMedications).trim()
-            : null,
-          smokingStatus: payload.smokingStatus,
-          alcoholStatus: payload.alcoholStatus,
-          recreationalDrugUse: false,
-          familyGeneticConditions: false,
-          geneticConditionDetails: payload.geneticConditionDetails || null,
-          recentHighRiskTravel: payload.recentHighRiskTravel === 'yes',
-          recentTravelDetails: payload.recentTravelDetails || null,
-          knownInfections: false,
-          isEligible: true,
-        });
+      await RegistrationProgressModel.findOneAndUpdate(
+        { registrationUuid: String(payload.registrationUuid || '').trim() },
+        {
+          $set: {
+            registrationUuid: String(payload.registrationUuid || '').trim(),
+            registrationCode: String(payload.registrationCode).trim(),
+            fullName: String(payload.fullName).trim(),
+            email: String(payload.email).trim().toLowerCase(),
+            phone: `+91${normalizedPhone}`,
+            currentStep: 3,
+            maxStepReached: 3,
+            stepName: 'UPI Payment',
+            status: 'Submitted',
+          },
+        },
+        { upsert: true, setDefaultsOnInsert: true }
+      );
 
+      try {
         await PaymentModel.create({
           registrationId: registrationDoc._id,
           amount: breakdown.totalRegistrationPayable,
@@ -342,6 +326,50 @@ app.post(
     }
   }
 );
+
+app.post('/api/registrations/progress', requireMongo, async (req, res) => {
+  try {
+    const payload = req.body || {};
+    const registrationUuid = String(payload.registrationUuid || '').trim();
+    const registrationCode = String(payload.registrationCode || '').trim();
+    const currentStep = Number(payload.currentStep);
+    if (!registrationUuid || !registrationCode) {
+      res.status(400).json({ error: 'Registration identifiers are required.' });
+      return;
+    }
+    if (!Number.isInteger(currentStep) || currentStep < 1 || currentStep > 3) {
+      res.status(400).json({ error: 'Invalid registration step.' });
+      return;
+    }
+
+    await RegistrationProgressModel.findOneAndUpdate(
+      { registrationUuid },
+      {
+        $set: {
+          registrationCode,
+          fullName: String(payload.fullName || '').trim(),
+          email: String(payload.email || '').trim().toLowerCase(),
+          phone: String(payload.phone || '').trim(),
+          currentStep,
+          stepName:
+            currentStep === 1
+              ? 'Basic Details'
+              : currentStep === 2
+                ? 'Select Package'
+                : 'UPI Payment',
+          status: payload.status === 'Submitted' ? 'Submitted' : 'In Progress',
+        },
+        $max: { maxStepReached: currentStep },
+      },
+      { upsert: true, setDefaultsOnInsert: true }
+    );
+    res.status(200).json({ ok: true });
+  } catch (err) {
+    res.status(500).json({
+      error: err instanceof Error ? err.message : 'Unable to save registration progress.',
+    });
+  }
+});
 
 app.post('/api/contact', requireMongo, async (req, res) => {
   try {

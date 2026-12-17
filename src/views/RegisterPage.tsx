@@ -1,12 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, AlertCircle } from 'lucide-react';
 import { APP_CONFIG } from '../config/appConfig';
 import {
   calculateAgeFromDob,
-  evaluateHealthEligibility,
   isValidEmail,
   isValidIndianPhone,
   isValidUtr,
@@ -14,25 +13,22 @@ import {
 } from '../lib/validation';
 import {
   isTransactionIdAlreadyUsed,
+  saveRegistrationProgress,
   submitCompleteRegistration,
 } from '../lib/api';
 import { useRegistration } from '../context/RegistrationContext';
 import { useToast } from '../context/ToastContext';
 import { Step1BasicDetails } from '../components/register/Step1BasicDetails';
-import { Step2PersonalDetails } from '../components/register/Step2PersonalDetails';
-import { Step3HealthQuestionnaire } from '../components/register/Step3HealthQuestionnaire';
 import { Step6PackageSelection } from '../components/register/Step6PackageSelection';
 import { Step7CustomPayment } from '../components/register/Step7CustomPayment';
 
 const STEP_TITLES = [
   'Basic Details',
-  'Personal Profile',
-  'Health Screening',
   'Select Package',
   'UPI Payment',
 ];
 
-const TOTAL_STEPS = STEP_TITLES.length; // 5 steps
+const TOTAL_STEPS = STEP_TITLES.length; // 3 steps
 
 export function RegisterPage() {
   const router = useRouter();
@@ -48,10 +44,23 @@ export function RegisterPage() {
   } = useRegistration();
 
   const [stepError, setStepError] = useState<string | null>(null);
-  const [stoppedIneligible, setStoppedIneligible] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   const safeStep = Math.min(TOTAL_STEPS, Math.max(1, currentStep));
+
+  useEffect(() => {
+    const timeoutId = window.setTimeout(() => {
+      void saveRegistrationProgress(formData, safeStep);
+    }, 500);
+    return () => window.clearTimeout(timeoutId);
+  }, [
+    safeStep,
+    formData.registrationUuid,
+    formData.registrationCode,
+    formData.fullName,
+    formData.email,
+    formData.phone,
+  ]);
 
   const selectedPkg =
     packages.find((p) => p.slug === formData.packageSlug) ||
@@ -69,9 +78,6 @@ export function RegisterPage() {
       if (!isValidIndianPhone(formData.phone)) {
         return 'Please enter a valid 10-digit mobile number.';
       }
-    }
-
-    if (safeStep === 2) {
       if (!formData.dateOfBirth) {
         return 'Please select your date of birth.';
       }
@@ -80,12 +86,6 @@ export function RegisterPage() {
         APP_CONFIG.eligibility;
       if (age === null || age < minAge || age > maxAge) {
         return `Applicants must be between ${minAge} and ${maxAge} years old.`;
-      }
-      if (formData.city.trim().length < 2) {
-        return 'Please enter your city.';
-      }
-      if (!formData.state) {
-        return 'Please select your state.';
       }
       const h = Number(formData.heightCm);
       if (!Number.isFinite(h) || h < minHeightCm || h > maxHeightCm) {
@@ -98,37 +98,9 @@ export function RegisterPage() {
       if (!formData.bloodGroup) {
         return 'Please select your blood group.';
       }
-      if (!formData.education) {
-        return 'Please select your highest education.';
-      }
-      if (formData.occupation.trim().length < 2) {
-        return 'Please enter your occupation.';
-      }
     }
 
-    if (safeStep === 3) {
-      if (
-        !formData.knownInfections ||
-        !formData.familyGeneticConditions ||
-        !formData.smokingStatus ||
-        !formData.alcoholStatus ||
-        !formData.recreationalDrugUse ||
-        !formData.recentHighRiskTravel
-      ) {
-        return 'Please answer all health questionnaire items.';
-      }
-      if (
-        formData.recentHighRiskTravel === 'yes' &&
-        formData.recentTravelDetails.trim().length < 2
-      ) {
-        return 'Please specify your recent international travel details.';
-      }
-      if (formData.medicalHistory.trim().length < 2) {
-        return 'Please enter your past medical history (or write "None").';
-      }
-    }
-
-    if (safeStep === 4) {
+    if (safeStep === 2) {
       if (
         formData.sampleCount < selectedPkg.minSamples ||
         formData.sampleCount > selectedPkg.maxSamples
@@ -150,25 +122,12 @@ export function RegisterPage() {
       return;
     }
 
-    if (safeStep === 3) {
-      const healthCheck = evaluateHealthEligibility(formData);
-      if (!healthCheck.eligible) {
-        setStoppedIneligible(true);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-    }
-
     setCurrentStep(Math.min(TOTAL_STEPS, safeStep + 1));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleBack = () => {
     setStepError(null);
-    if (stoppedIneligible) {
-      setStoppedIneligible(false);
-      return;
-    }
     setCurrentStep(Math.max(1, safeStep - 1));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -215,6 +174,7 @@ export function RegisterPage() {
       }
 
       const receipt = await submitCompleteRegistration(formData, selectedPkg);
+      await saveRegistrationProgress(formData, 3, 'Submitted');
       setLastReceipt(receipt);
       resetRegistration();
       showToast('Registration submitted successfully!', 'success');
@@ -267,23 +227,13 @@ export function RegisterPage() {
             <Step1BasicDetails formData={formData} updateForm={updateForm} />
           )}
           {safeStep === 2 && (
-            <Step2PersonalDetails formData={formData} updateForm={updateForm} />
-          )}
-          {safeStep === 3 && (
-            <Step3HealthQuestionnaire
-              formData={formData}
-              updateForm={updateForm}
-              stoppedIneligible={stoppedIneligible}
-            />
-          )}
-          {safeStep === 4 && (
             <Step6PackageSelection
               packages={packages}
               formData={formData}
               updateForm={updateForm}
             />
           )}
-          {safeStep === 5 && (
+          {safeStep === 3 && (
             <Step7CustomPayment
               selectedPkg={selectedPkg}
               formData={formData}
@@ -294,8 +244,7 @@ export function RegisterPage() {
       </div>
 
       {/* Viewport-Docked Bottom Action Bar */}
-      {!stoppedIneligible && (
-        <div className="fixed bottom-16 left-1/2 z-20 w-full max-w-[430px] -translate-x-1/2 border-t border-slate-200 bg-white/98 px-4 py-3 backdrop-blur-md shadow-[0_-6px_20px_rgba(15,23,42,0.06)]">
+      <div className="fixed bottom-16 left-1/2 z-20 w-full max-w-[430px] -translate-x-1/2 border-t border-slate-200 bg-white/98 px-4 py-3 backdrop-blur-md shadow-[0_-6px_20px_rgba(15,23,42,0.06)]">
           <div className="flex items-center gap-2.5">
             {safeStep > 1 && (
               <button
@@ -315,7 +264,7 @@ export function RegisterPage() {
                 onClick={handleNext}
                 className="flex min-h-[50px] flex-1 items-center justify-center gap-2 rounded-2xl bg-sky-600 px-5 text-base font-bold text-white shadow-sm active:bg-sky-700"
               >
-                <span>{safeStep === 4 ? 'Proceed to Payment' : 'Continue'}</span>
+                <span>{safeStep === 2 ? 'Proceed to Payment' : 'Continue'}</span>
                 <ArrowRight className="h-5 w-5" />
               </button>
             ) : (
@@ -339,8 +288,7 @@ export function RegisterPage() {
               </button>
             )}
           </div>
-        </div>
-      )}
+      </div>
     </>
   );
 }

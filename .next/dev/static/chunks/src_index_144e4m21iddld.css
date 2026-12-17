@@ -84,7 +84,6 @@
     --color-rose-400: #ff667f;
     --color-rose-500: #ff2357;
     --color-rose-600: #e70044;
-    --color-rose-700: #c20039;
     --color-rose-800: #a30037;
     --color-rose-900: #8b0836;
     --color-rose-950: #4d0218;
@@ -166,7 +165,6 @@
       --color-rose-400: lab(64.4125% 63.0291 19.2068);
       --color-rose-500: lab(56.101% 79.4328 31.4532);
       --color-rose-600: lab(49.1882% 81.577 36.0311);
-      --color-rose-700: lab(41.1651% 71.6251 30.3087);
       --color-rose-800: lab(34.6481% 60.802 20.1957);
       --color-rose-900: lab(29.7104% 51.514 12.6253);
       --color-rose-950: lab(14.2323% 34.0086 9.80922);
@@ -1088,22 +1086,8 @@
     border-color: var(--color-rose-200);
   }
 
-  .border-rose-200\/80 {
-    border-color: #ffccd3cc;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .border-rose-200\/80 {
-      border-color: color-mix(in oklab, var(--color-rose-200) 80%, transparent);
-    }
-  }
-
   .border-rose-400 {
     border-color: var(--color-rose-400);
-  }
-
-  .border-rose-600 {
-    border-color: var(--color-rose-600);
   }
 
   .border-sky-100 {
@@ -1244,16 +1228,6 @@
     }
   }
 
-  .bg-rose-50\/70 {
-    background-color: #fff1f2b3;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .bg-rose-50\/70 {
-      background-color: color-mix(in oklab, var(--color-rose-50) 70%, transparent);
-    }
-  }
-
   .bg-rose-50\/95 {
     background-color: #fff1f2f2;
   }
@@ -1266,10 +1240,6 @@
 
   .bg-rose-100 {
     background-color: var(--color-rose-100);
-  }
-
-  .bg-rose-600 {
-    background-color: var(--color-rose-600);
   }
 
   .bg-sky-50 {
@@ -1803,10 +1773,6 @@
     color: var(--color-rose-600);
   }
 
-  .text-rose-700 {
-    color: var(--color-rose-700);
-  }
-
   .text-rose-800 {
     color: var(--color-rose-800);
   }
@@ -1873,10 +1839,6 @@
 
   .text-white {
     color: var(--color-white);
-  }
-
-  .capitalize {
-    text-transform: capitalize;
   }
 
   .lowercase {

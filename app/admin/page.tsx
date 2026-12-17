@@ -21,8 +21,20 @@ interface Order {
 
 interface DashboardData {
   orders: Order[];
+  activeUsers?: Array<{
+    registrationCode: string;
+    fullName: string;
+    email: string;
+    phone: string;
+    currentStep: number;
+    maxStepReached: number;
+    stepName: string;
+    progressStatus: string;
+    updatedAt: string;
+  }>;
   summary: {
     total: number;
+    inProgress: number;
     underVerification: number;
     approved: number;
     paymentRejected: number;
@@ -130,6 +142,11 @@ export default function AdminDashboardPage() {
           <div className="grid grid-cols-2 gap-2">
             <SummaryCard label="Total" value={data.summary.total} icon={Package} />
             <SummaryCard
+              label="In Progress"
+              value={data.summary.inProgress}
+              icon={Clock3}
+            />
+            <SummaryCard
               label="Under Review"
               value={data.summary.underVerification}
               icon={Clock3}
@@ -141,6 +158,44 @@ export default function AdminDashboardPage() {
               icon={IndianRupee}
             />
           </div>
+
+          {data.activeUsers && (
+            <div className="rounded-2xl border border-sky-200 bg-sky-50 p-4">
+              <p className="text-sm font-bold text-sky-900">
+                Users in Progress ({data.activeUsers.length})
+              </p>
+              {data.activeUsers.length === 0 ? (
+                <p className="mt-2 text-xs text-sky-800">No users are currently filling the form.</p>
+              ) : (
+                <div className="mt-3 space-y-2">
+                  {data.activeUsers.map((user) => (
+                    <div key={user.registrationCode} className="rounded-xl bg-white p-3 text-xs">
+                      <div className="flex justify-between gap-3">
+                        <span className="font-bold text-slate-900">
+                          {user.fullName || 'Name not entered'}
+                        </span>
+                        <span className="font-bold text-sky-700">
+                          Step {user.currentStep} / 3 • {user.stepName}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-slate-500">
+                        {user.email || 'Email not entered'} • {user.phone || 'Phone not entered'}
+                      </p>
+                      <div className="mt-2 flex justify-between text-[10px] text-slate-500">
+                        <span>Maximum step reached: {user.maxStepReached}/3</span>
+                        <span>
+                          Updated:{' '}
+                          {user.updatedAt
+                            ? new Date(user.updatedAt).toLocaleString('en-IN')
+                            : '—'}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
 
           <div className="space-y-3">
             {data.orders.length === 0 ? (

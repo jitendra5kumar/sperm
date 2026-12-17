@@ -1,5 +1,4 @@
 import { APP_CONFIG } from '../config/appConfig';
-import type { RegistrationFormData } from '../types/donor';
 
 export function calculateAgeFromDob(dobIso: string): number | null {
   if (!dobIso) return null;
@@ -35,50 +34,6 @@ export function isValidUtr(raw: string): boolean {
   const trimmed = raw.trim();
   // Standard Indian UPI UTR is 12 digits; bank IMPS/NEFT/UPI refs can be 8-22 alphanumeric characters
   return /^[A-Za-z0-9]{8,24}$/.test(trimmed);
-}
-
-export interface HealthEligibilityResult {
-  eligible: boolean;
-  reasons: string[];
-}
-
-export function evaluateHealthEligibility(data: RegistrationFormData): HealthEligibilityResult {
-  const reasons: string[] = [];
-
-  if (data.knownInfections === 'yes') {
-    reasons.push(
-      'Known infectious conditions (such as HIV, Hepatitis B/C, Syphilis, HTLV, or active STIs) prevent registration under medical safety protocols.'
-    );
-  }
-
-  if (data.recreationalDrugUse === 'yes') {
-    reasons.push(
-      'Current or past recreational / intravenous substance use does not meet clinical donor safety guidelines.'
-    );
-  }
-
-  if (data.alcoholStatus === 'heavy') {
-    reasons.push(
-      'Heavy alcohol use or dependency makes applicants ineligible under donor screening criteria.'
-    );
-  }
-
-  if (data.familyGeneticConditions === 'yes') {
-    reasons.push(
-      'Known hereditary or chromosomal genetic conditions in immediate family history preclude donor eligibility.'
-    );
-  }
-
-  if (data.smokingStatus === 'regular') {
-    reasons.push(
-      'Regular or heavy tobacco use significantly impacts sample parameters and disqualifies initial donor registration.'
-    );
-  }
-
-  return {
-    eligible: reasons.length === 0,
-    reasons,
-  };
 }
 
 export function validateDocumentFile(

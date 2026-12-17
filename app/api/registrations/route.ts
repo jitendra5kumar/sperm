@@ -3,6 +3,7 @@ import {
   RegistrationModel,
   HealthQuestionnaireModel,
   PaymentModel,
+  RegistrationProgressModel,
 } from '../../../server/models/schemas';
 import { connectMongo } from '../../../lib/server/mongodb';
 import { sendRegistrationConfirmationEmail } from '../../../server/mailer';
@@ -60,19 +61,6 @@ export async function POST(request: Request) {
       );
     }
 
-    if (
-      payload.knownInfections === 'yes' ||
-      payload.recreationalDrugUse === 'yes' ||
-      payload.alcoholStatus === 'heavy' ||
-      payload.familyGeneticConditions === 'yes' ||
-      payload.smokingStatus === 'regular'
-    ) {
-      return Response.json(
-        { error: 'Applicant does not meet medical screening eligibility criteria.' },
-        { status: 400 }
-      );
-    }
-
     const transactionId = String(payload.transactionId || '')
       .trim()
       .toUpperCase();
@@ -101,13 +89,9 @@ export async function POST(request: Request) {
       phone: `+91${phone}`,
       dateOfBirth: new Date(String(payload.dateOfBirth)),
       ageYears: age,
-      city: String(payload.city).trim(),
-      state: String(payload.state).trim(),
       heightCm: Number(payload.heightCm),
       weightKg: Number(payload.weightKg),
       bloodGroup: payload.bloodGroup,
-      education: String(payload.education).trim(),
-      occupation: String(payload.occupation).trim(),
       packageSlug: tier.slug,
       packageName: tier.name,
       sampleCount: breakdown.sampleCount,
@@ -120,25 +104,25 @@ export async function POST(request: Request) {
       status: 'Payment Under Verification',
     });
 
-    try {
-      await HealthQuestionnaireModel.create({
-        registrationId: registration._id,
-        medicalHistory: String(payload.medicalHistory || 'None').trim(),
-        chronicConditions: payload.chronicConditions === 'yes',
-        currentMedications: payload.currentMedications
-          ? String(payload.currentMedications).trim()
-          : null,
-        smokingStatus: payload.smokingStatus,
-        alcoholStatus: payload.alcoholStatus,
-        recreationalDrugUse: payload.recreationalDrugUse === 'yes',
-        familyGeneticConditions: payload.familyGeneticConditions === 'yes',
-        geneticConditionDetails: payload.geneticConditionDetails || null,
-        recentHighRiskTravel: payload.recentHighRiskTravel === 'yes',
-        recentTravelDetails: payload.recentTravelDetails || null,
-        knownInfections: payload.knownInfections === 'yes',
-        isEligible: true,
-      });
+    await RegistrationProgressModel.findOneAndUpdate(
+      { registrationUuid: String(payload.registrationUuid || '') },
+      {
+        $set: {
+          registrationUuid: String(payload.registrationUuid || '').trim(),
+          registrationCode: String(payload.registrationCode).trim(),
+          fullName: String(payload.fullName).trim(),
+          email: String(payload.email).trim().toLowerCase(),
+          phone: `+91${phone}`,
+          currentStep: 3,
+          maxStepReached: 3,
+          stepName: 'UPI Payment',
+          status: 'Submitted',
+        },
+      },
+      { upsert: true, setDefaultsOnInsert: true }
+    );
 
+    try {
       await PaymentModel.create({
         registrationId: registration._id,
         amount: breakdown.totalRegistrationPayable,

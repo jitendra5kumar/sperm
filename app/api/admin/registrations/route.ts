@@ -1,4 +1,8 @@
-import { RegistrationModel, PaymentModel } from '../../../../server/models/schemas';
+import {
+  RegistrationModel,
+  PaymentModel,
+  RegistrationProgressModel,
+} from '../../../../server/models/schemas';
 import { connectMongo } from '../../../../lib/server/mongodb';
 
 export const runtime = 'nodejs';
@@ -25,6 +29,9 @@ export async function GET(request: Request) {
     const payments = await PaymentModel.find({})
       .select('registrationId transactionId amount status')
       .lean();
+    const progressRecords = await RegistrationProgressModel.find({})
+      .sort({ updatedAt: -1 })
+      .lean();
 
     const paymentByRegistration = new Map(
       payments.map((payment) => [String(payment.registrationId), payment])
@@ -32,6 +39,9 @@ export async function GET(request: Request) {
 
     const orders = registrations.map((registration) => {
       const payment = paymentByRegistration.get(String(registration._id));
+      const progress = progressRecords.find(
+        (item) => item.registrationCode === registration.registrationCode
+      );
       return {
         id: String(registration._id),
         registrationCode: registration.registrationCode,
@@ -47,13 +57,32 @@ export async function GET(request: Request) {
         registrationStatus: registration.status,
         paymentStatus: payment?.status || 'Pending Verification',
         submittedAt: registration.createdAt,
+        currentStep: progress?.currentStep || 3,
+        maxStepReached: progress?.maxStepReached || 3,
+        stepName: progress?.stepName || 'UPI Payment',
+        progressStatus: progress?.status || 'Submitted',
       };
     });
 
     return Response.json({
       orders,
+      activeUsers: progressRecords
+        .filter((item) => item.status !== 'Submitted')
+        .map((item) => ({
+          registrationUuid: item.registrationUuid,
+          registrationCode: item.registrationCode,
+          fullName: item.fullName,
+          email: item.email,
+          phone: item.phone,
+          currentStep: item.currentStep,
+          maxStepReached: item.maxStepReached,
+          stepName: item.stepName,
+          progressStatus: item.status,
+          updatedAt: item.updatedAt,
+        })),
       summary: {
         total: orders.length,
+        inProgress: progressRecords.filter((item) => item.status !== 'Submitted').length,
         underVerification: orders.filter(
           (order) => order.registrationStatus === 'Payment Under Verification'
         ).length,
